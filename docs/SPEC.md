@@ -1,307 +1,225 @@
-# Especificación del MVP — TallerFlow
+# Especificación — TallerFlow
 
 > Documento vivo. Si una decisión cambia, se actualiza acá primero y después en el código.
 
 ## 1. Resumen
 
-**Propuesta de valor:** Que el taller sepa qué auto está en qué estado, cuánto se le cobra al cliente y cuándo avisarle que está listo.
+**Propuesta de valor:** Fotos de ingreso, presupuesto aprobado desde el celular y aviso del próximo servicio.
 
-**Problema:** Las órdenes se anotan en hojas o en la memoria del mecánico; se pierden repuestos sin cobrar, los clientes llaman a preguntar y no hay historial por vehículo.
+**Cliente objetivo:** Talleres de autos y motos. **Usuario principal:** dueño del taller.
 
-**Cómo se resuelve hoy:** Hojas sueltas, cuaderno y llamadas.
+**Problema (por validar con entrevistas):** hoy se resuelve con cuaderno, planillas o mensajes sueltos, y cuesta:
+- Tener el historial por placa.
+- Evitar reclamos por golpes previos.
+- Empezar solo con el visto bueno.
+- Saber dónde está cada auto.
+- Diagnosticar con antecedentes.
+- Que el cliente vuelva.
 
-**Usuario objetivo:** Dueño de un taller mecánico pequeño o mecánico independiente que atiende 3 a 15 autos por semana.
+**Métricas de éxito**
+- Cargar un registro nuevo en menos de 1 minuto.
+- Encontrar un registro existente en menos de 10 segundos.
+- Al menos un cliente del piloto acepta pagar después de dos semanas de uso.
 
-**Métricas de éxito del MVP:**
+## 2. Alcance
 
-- Crear una orden de trabajo en menos de 1 minuto.
-- Entregar un presupuesto en PDF al cliente en el mismo momento.
-- Avisar por WhatsApp que el vehículo está listo con un toque.
+### Ya programado
+- Lista principal: ver registros y abrir uno.
+- Alta: cargar un registro nuevo con validación.
+- Detalle: ver el registro, sus movimientos y el total.
 
-## 2. Alcance del MVP
+### Incluido en la 1.0
+- Editar y borrar registros.
+- Ficha del vehículo.
+- Fotos de ingreso.
+- Presupuesto con aprobación (requiere servidor).
+- Estado de la orden.
+- Historial.
+- Aviso de próximo servicio.
+- Respaldo y restauración de la base.
 
-### Incluido
-
-- Clientes y vehículos con su historial de trabajos.
-- Órdenes de trabajo con estado (recibido, en proceso, listo, entregado).
-- Items de mano de obra y repuestos con precio.
-- Presupuesto y orden en PDF para el cliente.
-- Aviso de «vehículo listo» por WhatsApp.
-- Ingresos del taller por período.
-
-### Fuera del MVP
-
-- Cuentas de usuario, inicio de sesión y multiusuario.
-- Servidor propio, nube o sincronización entre dispositivos.
-- Pagos en línea o pasarelas de cobro.
-- Publicación en App Store (iOS).
-- Cualquier servicio de pago o con costo recurrente.
+### Fuera de la 1.0
+- Facturación fiscal.
+- Cobros o pagos en línea dentro de la app.
+- Publicación en App Store.
+- Varios negocios en una misma instalación.
 
 ## 3. Reglas de negocio
 
-Reglas que el código **debe** cumplir. Cada una se cubre con pruebas automáticas cuando es lógica pura.
+### Generales
+- **RB-01** Ningún registro se guarda sin sus campos obligatorios.
+- **RB-02** Los montos son números mayores o iguales a cero, en bolivianos.
+- **RB-03** Las fechas se guardan en formato ISO y se muestran en formato local.
+- **RB-04** Toda acción que borra o anula pide confirmación.
+- **RB-05** Los totales y saldos se calculan desde los movimientos; no se escriben a mano.
 
-- **RN-01** Una orden pasa por estos estados en orden: recibido, en proceso, listo, entregado.
-- **RN-02** Una orden entregada no se puede editar; solo se consulta.
-- **RN-03** Cada ítem es de tipo mano de obra o repuesto, con cantidad y precio unitario.
-- **RN-04** Total de la orden = suma de cantidad × precio unitario de sus ítems.
-- **RN-05** Una orden pertenece a un vehículo y un vehículo a un cliente.
-- **RN-06** El presupuesto puede emitirse antes de empezar el trabajo y se numera por orden.
-- **RN-07** Los ingresos del taller cuentan las órdenes entregadas dentro del período.
+### De la propuesta
+- **RP-01** La placa se compara sin espacios ni mayúsculas.
+- **RP-02** Sin permiso de cámara la orden igual se guarda.
+- **RP-03** Si cambia el monto se pide aprobar de nuevo.
+- **RP-04** No se salta de recibido a entregado.
+- **RP-05** Una orden entregada es de solo lectura.
+- **RP-06** Reprogramar cancela el aviso anterior.
 
 ## 4. Historias de usuario y criterios de aceptación
 
 Formato: **Dado** un contexto, **Cuando** el usuario hace algo, **Entonces** pasa algo verificable.
 
-### HU-01 — Registrar clientes y vehículos
+### HU-01 — Ficha del vehículo
 
-**Como** dueño del taller **quiero** cargar clientes con sus vehículos **para** tener historial por auto.
+**Como** dueño del taller **quiero** ficha del vehículo **para** tener el historial por placa.
 
-**Fase:** 2 — Clientes y vehículos
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-**Criterios de aceptación:**
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando busco una placa, entonces veo cliente, vehículo y órdenes.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-01, entonces la app lo impide o lo avisa: «La placa se compara sin espacios ni mayúsculas».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-1. **Dado:** un cliente nuevo. **Cuando:** agrego su vehículo con placa y modelo. **Entonces:** queda asociado y aparece en su ficha.
-2. **Dado:** una placa ya registrada. **Cuando:** intento cargarla otra vez. **Entonces:** la app avisa y ofrece abrir el vehículo existente.
+### HU-02 — Fotos de ingreso
 
-Criterios comunes a toda historia:
+**Como** dueño del taller **quiero** fotos de ingreso **para** evitar reclamos por golpes previos.
 
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-### HU-02 — Crear órdenes de trabajo
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando tomo fotos al recibir el auto, entonces quedan en la orden con fecha.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-02, entonces la app lo impide o lo avisa: «Sin permiso de cámara la orden igual se guarda».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-**Como** dueño del taller **quiero** abrir una orden con estado y descripción del problema **para** no perder ningún auto de vista.
+### HU-03 — Presupuesto con aprobación
 
-**Fase:** 3 — Órdenes de trabajo
+**Como** dueño del taller **quiero** presupuesto con aprobación **para** empezar solo con el visto bueno.
 
-**Criterios de aceptación:**
+**Fase:** ver [PLANNING.md](PLANNING.md). **Requiere servidor.**
 
-1. **Dado:** un vehículo registrado. **Cuando:** creo una orden. **Entonces:** queda en estado «recibido» con fecha de ingreso.
-2. **Dado:** una orden en «entregado». **Cuando:** intento editarla. **Entonces:** solo puedo verla.
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando el cliente abre el enlace y aprueba, entonces queda fecha y monto aprobado.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-03, entonces la app lo impide o lo avisa: «Si cambia el monto se pide aprobar de nuevo».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-Criterios comunes a toda historia:
+### HU-04 — Estado de la orden
 
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
+**Como** dueño del taller **quiero** estado de la orden **para** saber dónde está cada auto.
 
-### HU-03 — Agregar mano de obra y repuestos
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-**Como** dueño del taller **quiero** agregar ítems con precio **para** cobrar todo lo que corresponde.
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando avanzo el estado, entonces pasa de recibido a proceso, listo y entregado.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-04, entonces la app lo impide o lo avisa: «No se salta de recibido a entregado».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-**Fase:** 3 — Órdenes de trabajo
+### HU-05 — Historial
 
-**Criterios de aceptación:**
+**Como** dueño del taller **quiero** historial **para** diagnosticar con antecedentes.
 
-1. **Dado:** una orden abierta. **Cuando:** agrego un repuesto de 2 × 80 Bs y mano de obra de 150 Bs. **Entonces:** el total muestra 310 Bs.
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-Criterios comunes a toda historia:
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando abro un vehículo, entonces veo trabajos anteriores con fecha y monto.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-05, entonces la app lo impide o lo avisa: «Una orden entregada es de solo lectura».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
+### HU-06 — Aviso de próximo servicio
 
-### HU-04 — Presupuesto y orden en PDF
+**Como** dueño del taller **quiero** aviso de próximo servicio **para** que el cliente vuelva.
 
-**Como** dueño del taller **quiero** generar un PDF para el cliente **para** dar un documento claro.
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-**Fase:** 4 — Presupuesto en PDF y avisos
-
-**Criterios de aceptación:**
-
-1. **Dado:** una orden con ítems. **Cuando:** toco «Presupuesto PDF». **Entonces:** se genera un PDF con datos del taller, cliente, vehículo, ítems y total.
-
-Criterios comunes a toda historia:
-
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
-
-### HU-05 — Avisar que el vehículo está listo
-
-**Como** dueño del taller **quiero** enviar un aviso por WhatsApp **para** que el cliente venga a retirar.
-
-**Fase:** 4 — Presupuesto en PDF y avisos
-
-**Criterios de aceptación:**
-
-1. **Dado:** una orden que paso a «listo». **Cuando:** toco «Avisar al cliente». **Entonces:** se abre WhatsApp con el mensaje prellenado.
-
-Criterios comunes a toda historia:
-
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
-
-### HU-06 — Ver los ingresos del taller
-
-**Como** dueño del taller **quiero** ver ingresos por período **para** saber cómo va el negocio.
-
-**Fase:** 5 — Reportes de ingresos
-
-**Criterios de aceptación:**
-
-1. **Dado:** órdenes entregadas este mes. **Cuando:** abro Reportes. **Entonces:** veo el total, la cantidad de órdenes y el desglose mano de obra vs repuestos.
-
-Criterios comunes a toda historia:
-
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando programo fecha o kilometraje al entregar, entonces recibo el aviso y escribo al cliente.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-06, entonces la app lo impide o lo avisa: «Reprogramar cancela el aviso anterior».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
 ## 5. Pantallas y navegación
+- `app/index.tsx` — Lista principal.
+- `app/nuevo.tsx` — Alta.
+- `app/detalle/[id].tsx` — Detalle.
+- HU-01: Búsqueda y ficha.
+- HU-02: Galería de la orden.
+- HU-03: Página del presupuesto y estado en la orden.
+- HU-04: Tablero por estado.
+- HU-05: Línea de tiempo.
+- HU-06: Próximos servicios.
 
-| Pantalla | Qué muestra | Acciones principales |
-|---|---|---|
-| Inicio | Órdenes por estado en columnas o pestañas y entregas de hoy | Nueva orden |
-| Clientes | Lista con teléfono y cantidad de vehículos | Crear, abrir ficha |
-| Ficha de cliente/vehículo | Datos y historial de órdenes | Nueva orden |
-| Detalle de orden | Estado, descripción, ítems y total | Cambiar estado, agregar ítem, PDF, avisar |
-| Formulario de ítem | Tipo, descripción, cantidad, precio | Guardar |
-| Reportes | Ingresos por período y desglose | Cambiar período, exportar |
-
-**Navegación:** la pantalla de inicio es el punto de partida; desde ahí se llega a cada sección con un toque y se vuelve con el botón atrás. Las acciones frecuentes (nuevo registro) están siempre a la vista. La navegación se implementa con Expo Router (rutas por archivo en `app/`).
+Detalle en [PANTALLAS.md](PANTALLAS.md).
 
 ## 6. Modelo de datos
-
-Base SQLite local versionada con `PRAGMA user_version`. Las fechas se guardan como texto ISO 8601 y los montos como números reales (en bolivianos).
-
-### `clientes`
-
-Dueños de los vehículos.
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `nombre` | TEXT | Obligatorio |
-| `telefono` | TEXT | Opcional |
-
-### `vehiculos`
-
-Autos de cada cliente.
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `cliente_id` | INTEGER | Obligatorio; Referencia a clientes (se borra en cascada) |
-| `placa` | TEXT | Obligatorio |
-| `modelo` | TEXT | Opcional |
-| `anio` | INTEGER | Opcional |
-
-### `ordenes`
-
-Orden de trabajo con su estado.
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `vehiculo_id` | INTEGER | Obligatorio; Referencia a vehiculos (se borra en cascada) |
-| `fecha_ingreso` | TEXT | Obligatorio |
-| `estado` | TEXT | Obligatorio; Por defecto “recibido” |
-| `diagnostico` | TEXT | Opcional |
-| `total` | REAL | Obligatorio; Por defecto 0 |
-
-### `items_orden`
-
-Mano de obra y repuestos de la orden.
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `orden_id` | INTEGER | Obligatorio; Referencia a ordenes (se borra en cascada) |
-| `descripcion` | TEXT | Obligatorio |
-| `tipo` | TEXT | Obligatorio; Por defecto “mano_de_obra” |
-| `cantidad` | REAL | Obligatorio; Por defecto 1 |
-| `precio` | REAL | Obligatorio; Por defecto 0 |
-
-Detalle de la política de migraciones: nunca editar una migración publicada; agregar una nueva al final de la lista en `src/db/schema.ts`.
+Tablas actuales: `clientes`, `vehiculos`, `ordenes`, `items_orden`. Cambios previstos y SQL en [DATOS.md](DATOS.md).
 
 ## 7. Casos borde a contemplar
-
-- Cliente con varios vehículos y una orden por vehículo a la vez.
-- Repuesto devuelto: se elimina el ítem mientras la orden no esté entregada.
-- Orden cancelada por el cliente: estado «cancelada» fuera de ingresos.
-- Cambio de teléfono del cliente: se actualiza en su ficha, no en el historial.
+- Base vacía en el primer uso.
+- Nombres repetidos, textos muy largos y caracteres especiales.
+- Permiso de cámara, ubicación o avisos denegado.
+- La app se cierra en medio de un guardado.
+- Cambio de fecha o zona horaria del teléfono.
+- La placa se compara sin espacios ni mayúsculas.
+- Sin permiso de cámara la orden igual se guarda.
+- Si cambia el monto se pide aprobar de nuevo.
+- No se salta de recibido a entregado.
+- Una orden entregada es de solo lectura.
+- Reprogramar cancela el aviso anterior.
 
 ## 8. Requisitos no funcionales
+- Uso sin conexión en todo lo que no dependa de un servidor.
+- Textos en español.
+- Listas fluidas con 1.000 registros.
+- Botones táctiles de al menos 44 puntos y buen contraste.
+- Datos personales mínimos y borrables.
 
-- **Offline total:** ninguna función del MVP requiere internet.
-- **Rendimiento:** la app abre en menos de 2 segundos; las listas responden de inmediato con cientos de registros (consultas con índices y listas virtualizadas).
-- **Privacidad:** los datos nunca salen del teléfono, salvo lo que el usuario comparte a propósito.
-- **Idioma y formato:** español de Bolivia, montos en bolivianos (Bs) con dos decimales, fechas día/mes/año.
-- **Usabilidad:** botones grandes, formularios cortos y flujos de pocos toques; pensado para usarse de pie y con una mano.
-- **Accesibilidad básica:** contraste suficiente, etiquetas de accesibilidad en botones y tamaño de texto que respeta el ajuste del sistema.
-- **Calidad:** `npm run lint`, `npx tsc --noEmit` y `npm test` pasan en cada commit (CI en GitHub Actions).
-- **Compatibilidad:** Android 8 o superior (probado con Expo Go y con el APK).
-
-### Capacidades de Expo que usa
-
-| Paquete | Para qué | Permiso |
-|---|---|---|
-| `expo-print` | Generar PDF desde HTML | — |
-| `expo-sharing` | Compartir PDF, CSV o respaldos con otras apps | — |
+### Capacidades que usa
+| Módulo | Para qué |
+|---|---|
+| expo-sqlite | Datos locales |
+| expo-camera | Fotos y lectura de códigos |
+| expo-notifications | Avisos locales |
 
 ## 9. Riesgos y mitigaciones
-
 | Riesgo | Mitigación |
 |---|---|
-| Precios desactualizados de repuestos | Precio editable por ítem; catálogo opcional en v1.1. |
-| Disputas por trabajos no autorizados | El presupuesto en PDF sirve de constancia previa. |
-| Cambios de esquema que rompan datos | Migraciones con `PRAGMA user_version`; nunca editar una migración publicada |
-| El alcance crece | Todo lo que no esté en la sección 2 va a «Después del MVP» en el [ROADMAP](ROADMAP.md) |
+| El problema no es lo bastante importante | Entrevistar antes de construir |
+| Cargar datos a mano cansa | Medir el tiempo de carga en el piloto |
+| Se pierde o daña el teléfono | Respaldo y restauración |
+| Permiso denegado | Alternativa manual en cada función |
+| Costo y caídas del servidor | La app sigue registrando sin conexión y reintenta |
 
-## 10. Criterios para lanzar el MVP (v1.0.0)
-
-- [ ] Todas las historias de la sección 4 cumplen sus criterios de aceptación.
-- [ ] Todas las reglas de negocio de la sección 3 tienen pruebas o verificación manual.
-- [ ] Probado en un teléfono Android real, en modo avión.
-- [ ] APK generado con `npm run build:apk` e instalado en un teléfono limpio.
-- [ ] README con capturas de pantalla y CHANGELOG actualizado.
-- [ ] Release v1.0.0 publicado con el APK adjunto.
+## 10. Criterios para lanzar la 1.0.0
+- [ ] Todas las historias aceptadas.
+- [ ] `npx tsc --noEmit` y `npm test` sin errores.
+- [ ] APK probado en un teléfono limpio y en modo avión.
+- [ ] Respaldo y restauración probados.
+- [ ] Piloto de dos semanas sin errores que impidan trabajar.
 
 ## 11. Glosario
-
-| Término | Significado en TallerFlow |
-|---|---|
-| `clientes` | Dueños de los vehículos. |
-| `vehiculos` | Autos de cada cliente. |
-| `ordenes` | Orden de trabajo con su estado. |
-| `items_orden` | Mano de obra y repuestos de la orden. |
-| `ordenes.estado` | Valores: recibido, en_proceso, listo, entregado, cancelada |
-| `items_orden.tipo` | Valores: mano_de_obra, repuesto |
+- **clientes**: tabla con nombre, telefono.
+- **vehiculos**: tabla con cliente id, placa, modelo, anio.
+- **ordenes**: tabla con vehiculo id, fecha ingreso, estado, diagnostico, total.
+- **items_orden**: tabla con orden id, descripcion, tipo, cantidad, precio.
 
 ## 12. Mensajes estándar
-
 | Situación | Mensaje |
 |---|---|
-| Campo obligatorio vacío | Completá este campo |
-| Número inválido | Ingresá un número válido |
-| Monto cero o negativo | El monto debe ser mayor a 0 |
-| Fecha inválida | Fecha no válida |
-| Guardado correcto | Guardado |
-| Error al guardar | No se pudo guardar. Intentá de nuevo |
-| Confirmar borrado | ¿Borrar «{nombre}»? No se puede deshacer |
-| Lista vacía | Todavía no hay nada acá. Tocá «+» para empezar |
+| Guardado | Guardado correctamente. |
+| Error al guardar | No se pudo guardar. Intentá de nuevo. |
+| Campo vacío | Completá este campo. |
+| Lista vacía | Todavía no hay registros. |
+| Confirmar borrado | ¿Seguro que querés borrarlo? Esta acción no se puede deshacer. |
+| RP-01 | La placa se compara sin espacios ni mayúsculas. |
+| RP-02 | Sin permiso de cámara la orden igual se guarda. |
+| RP-03 | Si cambia el monto se pide aprobar de nuevo. |
+| RP-04 | No se salta de recibido a entregado. |
+| RP-05 | Una orden entregada es de solo lectura. |
+| RP-06 | Reprogramar cancela el aviso anterior. |
 
 ## 13. Trazabilidad
-
-| Historia | Fase | Casos de prueba |
-|---|---|---|
-| HU-01 Registrar clientes y vehículos | 2 | CP-01-1, CP-01-2 |
-| HU-02 Crear órdenes de trabajo | 3 | CP-02-1, CP-02-2 |
-| HU-03 Agregar mano de obra y repuestos | 3 | CP-03-1 |
-| HU-04 Presupuesto y orden en PDF | 4 | CP-04-1 |
-| HU-05 Avisar que el vehículo está listo | 4 | CP-05-1 |
-| HU-06 Ver los ingresos del taller | 5 | CP-06-1 |
+| Historia | Regla | Pantalla | Datos |
+|---|---|---|---|
+| HU-01 | RP-01 | Búsqueda y ficha | clientes(nombre, telefono), vehiculos(placa unica, modelo, anio) |
+| HU-02 | RP-02 | Galería de la orden | fotos(orden_id, uri, nota) |
+| HU-03 | RP-03 | Página del presupuesto y estado en la orden | presupuestos(orden_id, token, monto, aprobado_en) |
+| HU-04 | RP-04 | Tablero por estado | estados(orden_id, estado, fecha) |
+| HU-05 | RP-05 | Línea de tiempo | consulta sobre ordenes |
+| HU-06 | RP-06 | Próximos servicios | proximos(vehiculo_id, fecha, km, aviso_id) |
 
 ## 14. Documentos relacionados
-
-- [DATOS.md](DATOS.md) · [PANTALLAS.md](PANTALLAS.md) · [PRUEBAS.md](PRUEBAS.md) · [BACKLOG.md](BACKLOG.md) · [ROADMAP.md](ROADMAP.md) · [PLANNING.md](PLANNING.md)
+[PROPUESTA.md](PROPUESTA.md) · [PLANNING.md](PLANNING.md) · [ROADMAP.md](ROADMAP.md) · [BACKLOG.md](BACKLOG.md) · [DATOS.md](DATOS.md) · [PANTALLAS.md](PANTALLAS.md) · [PRUEBAS.md](PRUEBAS.md) · [ARQUITECTURA.md](ARQUITECTURA.md)

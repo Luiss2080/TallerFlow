@@ -1,263 +1,210 @@
-# Pantallas y flujos — TallerFlow
+# Pantallas — TallerFlow
 
-> Guía de interfaz para construir cada pantalla: ruta, contenido, estados y bosquejo. Complementa la sección 5 de [SPEC.md](SPEC.md).
+## Mapa de navegación
+```
+app/index.tsx  (Lista principal)
+├── app/nuevo.tsx  (Alta)
+├── app/detalle/[id].tsx  (Detalle)
+├── app/ficha-vehiculo.tsx  (HU-01, propuesta)
+├── app/fotos-ingreso.tsx  (HU-02, propuesta)
+├── app/presupuesto-aprobacion.tsx  (HU-03, propuesta)
+├── app/estado-orden.tsx  (HU-04, propuesta)
+├── app/historial.tsx  (HU-05, propuesta)
+└── app/aviso-proximo-servicio.tsx  (HU-06, propuesta)
+```
+Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como sección del detalle.
 
-## 1. Mapa de rutas
+## Elementos comunes
+- Encabezado con título y botón volver.
+- Botón principal abajo, visible con el teclado cerrado.
+- Estado **cargando**, estado **vacío** con la acción para empezar y estado **error** con «Reintentar».
+- Confirmación antes de borrar o anular.
 
-| Pantalla | Archivo (Expo Router) | Tipo |
-|---|---|---|
-| Inicio | `app/index.tsx` | Inicio |
-| Clientes | `app/clientes.tsx` | Lista / vista |
-| Ficha de cliente/vehículo | `app/ficha-de-cliente-vehiculo.tsx` | Detalle |
-| Detalle de orden | `app/detalle-de-orden.tsx` | Detalle |
-| Formulario de ítem | `app/formulario-de-item.tsx` | Formulario |
-| Reportes | `app/reportes.tsx` | Lista / vista |
+## Pantallas ya programadas
 
-**Convenciones de interfaz**
+### Lista principal — `app/index.tsx`
+- **Objetivo:** Ver registros y abrir uno.
+- **Estado vacío:** «Todavía no hay registros».
+- **Pendiente:** editar, borrar y buscar.
 
-- Una acción principal por pantalla, en un botón grande abajo o en un botón flotante.
-- Los formularios se abren como pantalla completa, validan al enviar y muestran el error junto al campo.
-- Toda lista tiene estado vacío con una frase y un botón que lleva a la acción.
-- Las acciones que borran piden confirmación explícita con el nombre del registro.
-- El botón atrás nunca pierde datos sin avisar: si el formulario tiene cambios, se pregunta antes de salir.
-- Textos en español de Bolivia (voseo opcional, siempre claros); montos como `Bs 1.250,00`.
+### Alta — `app/nuevo.tsx`
+- **Objetivo:** Cargar un registro nuevo con validación.
+- **Estado vacío:** «Todavía no hay registros».
+- **Pendiente:** editar, borrar y buscar.
 
-## 2. Detalle por pantalla
+### Detalle — `app/detalle/[id].tsx`
+- **Objetivo:** Ver el registro, sus movimientos y el total.
+- **Estado vacío:** «Todavía no hay registros».
+- **Pendiente:** editar, borrar y buscar.
 
-### 2.1 Inicio
+## Pantallas de la propuesta
 
-- **Archivo:** `app/index.tsx`
-- **Qué muestra:** Órdenes por estado en columnas o pestañas y entregas de hoy
-- **Acciones:** Nueva orden
+### HU-01 Ficha del vehículo — `app/ficha-vehiculo.tsx`
 
-**Bosquejo**
+**Qué muestra:** Búsqueda y ficha.
+
+**Objetivo:** tener el historial por placa.
 
 ```
 ┌──────────────────────────────┐
-│ TallerFlow                   │
+│ ← Ficha del vehículo         │
 ├──────────────────────────────┤
-│ [ Resumen y alertas ]        │
-│                              │
-│  ▸ Clientes                 │
-│  ▸ Ficha de cliente/vehíc   │
-│  ▸ Detalle de orden         │
-│  ▸ Reportes                 │
-│                              │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** busco una placa → veo cliente, vehículo y órdenes.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay información para mostrar. |
-| Con datos | Órdenes por estado en columnas o pestañas y entregas de hoy |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «La placa se compara sin espacios ni mayúsculas.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-02 Fotos de ingreso — `app/fotos-ingreso.tsx`
 
-### 2.2 Clientes
+**Qué muestra:** Galería de la orden.
 
-- **Archivo:** `app/clientes.tsx`
-- **Qué muestra:** Lista con teléfono y cantidad de vehículos
-- **Acciones:** Crear, abrir ficha
-- **Historias relacionadas:** HU-01, HU-02, HU-04, HU-05 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
+**Objetivo:** evitar reclamos por golpes previos.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Clientes                    │
+│ ← Fotos de ingreso           │
 ├──────────────────────────────┤
-│ nombre · fecha               │
-│ nombre · fecha               │
-│ nombre · fecha               │
-│                              │
-│                         (+)  │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** tomo fotos al recibir el auto → quedan en la orden con fecha.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay clientes. Tocá «Crear» para empezar. |
-| Con datos | Lista con teléfono y cantidad de vehículos |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Sin permiso de cámara la orden igual se guarda.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-03 Presupuesto con aprobación — `app/presupuesto-aprobacion.tsx`
 
-### 2.3 Ficha de cliente/vehículo
+**Qué muestra:** Página del presupuesto y estado en la orden.
 
-- **Archivo:** `app/ficha-de-cliente-vehiculo.tsx`
-- **Qué muestra:** Datos y historial de órdenes
-- **Acciones:** Nueva orden
-- **Historias relacionadas:** HU-01, HU-02, HU-04, HU-05 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
+**Objetivo:** empezar solo con el visto bueno.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Ficha de cliente/vehícul    │
+│ ← Presupuesto con aprobación │
 ├──────────────────────────────┤
-│ placa                        │
-│ Resumen / totales            │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
 ├──────────────────────────────┤
-│ • registro 1                 │
-│ • registro 2                 │
-│ • registro 3                 │
-│                         (+)  │
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** el cliente abre el enlace y aprueba → queda fecha y monto aprobado.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay vehiculos. Tocá «Nueva orden» para empezar. |
-| Con datos | Datos y historial de órdenes |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Si cambia el monto se pide aprobar de nuevo.» |
+| Sin conexión | «Sin conexión. Se enviará cuando vuelva internet.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-04 Estado de la orden — `app/estado-orden.tsx`
 
-### 2.4 Detalle de orden
+**Qué muestra:** Tablero por estado.
 
-- **Archivo:** `app/detalle-de-orden.tsx`
-- **Qué muestra:** Estado, descripción, ítems y total
-- **Acciones:** Cambiar estado, agregar ítem, PDF, avisar
-- **Historias relacionadas:** HU-02, HU-03, HU-04, HU-05 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
+**Objetivo:** saber dónde está cada auto.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Detalle de orden            │
+│ ← Estado de la orden         │
 ├──────────────────────────────┤
-│ fecha_ingreso                │
-│ Resumen / totales            │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
 ├──────────────────────────────┤
-│ • registro 1                 │
-│ • registro 2                 │
-│ • registro 3                 │
-│                         (+)  │
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** avanzo el estado → pasa de recibido a proceso, listo y entregado.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay ordenes. Tocá «Cambiar estado» para empezar. |
-| Con datos | Estado, descripción, ítems y total |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «No se salta de recibido a entregado.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-05 Historial — `app/historial.tsx`
 
-### 2.5 Formulario de ítem
+**Qué muestra:** Línea de tiempo.
 
-- **Archivo:** `app/formulario-de-item.tsx`
-- **Qué muestra:** Tipo, descripción, cantidad, precio
-- **Acciones:** Guardar
-- **Historias relacionadas:** HU-02, HU-03 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
+**Objetivo:** diagnosticar con antecedentes.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Formulario de ítem          │
+│ ← Historial                  │
 ├──────────────────────────────┤
-│                              │
-│ [        Guardar        ]    │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** abro un vehículo → veo trabajos anteriores con fecha y monto.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay información para mostrar. |
-| Con datos | Tipo, descripción, cantidad, precio |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Una orden entregada es de solo lectura.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-06 Aviso de próximo servicio — `app/aviso-proximo-servicio.tsx`
 
-### 2.6 Reportes
+**Qué muestra:** Próximos servicios.
 
-- **Archivo:** `app/reportes.tsx`
-- **Qué muestra:** Ingresos por período y desglose
-- **Acciones:** Cambiar período, exportar
-- **Historias relacionadas:** HU-06 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
+**Objetivo:** que el cliente vuelva.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Reportes                    │
+│ ← Aviso de próximo servicio  │
 ├──────────────────────────────┤
-│ nombre · fecha               │
-│ nombre · fecha               │
-│ nombre · fecha               │
-│                              │
-│                         (+)  │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** programo fecha o kilometraje al entregar → recibo el aviso y escribo al cliente.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay información para mostrar. |
-| Con datos | Ingresos por período y desglose |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Reprogramar cancela el aviso anterior.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
-
-## 3. Flujos principales
-
-**HU-01 — Registrar clientes y vehículos**
-
-```
-agrego su vehículo con placa y modelo  →  queda asociado y aparece en su ficha
-```
-
-**HU-02 — Crear órdenes de trabajo**
-
-```
-creo una orden  →  queda en estado «recibido» con fecha de ingreso
-```
-
-**HU-03 — Agregar mano de obra y repuestos**
-
-```
-agrego un repuesto de 2 × 80 Bs y mano de obra de 150 Bs  →  el total muestra 310 Bs
-```
-
-**HU-04 — Presupuesto y orden en PDF**
-
-```
-toco «Presupuesto PDF»  →  se genera un PDF con datos del taller, cliente, vehículo, ítems y total
-```
-
-**HU-05 — Avisar que el vehículo está listo**
-
-```
-toco «Avisar al cliente»  →  se abre WhatsApp con el mensaje prellenado
-```
-
-**HU-06 — Ver los ingresos del taller**
-
-```
-abro Reportes  →  veo el total, la cantidad de órdenes y el desglose mano de obra vs repuestos
-```
