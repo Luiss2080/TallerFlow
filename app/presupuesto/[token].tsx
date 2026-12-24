@@ -1,6 +1,6 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { View } from 'react-native';
 
 import { VerFirma } from '../../src/components/Firma';
@@ -47,9 +47,11 @@ export default function PaginaPresupuesto() {
     }
   }, [db, token, origen]);
 
-  useEffect(() => {
-    cargar().catch(() => setD(null));
-  }, [cargar]);
+  useFocusEffect(
+    useCallback(() => {
+      void cargar().catch(() => setD(null));
+    }, [cargar]),
+  );
 
   const salir = () => (router.canGoBack() ? router.back() : router.replace('/'));
   const encabezado = <EncabezadoApp titulo={d?.negocio.nombre ?? 'Presupuesto'} subtitulo={d ? `${numeroOrden(d.o.numero)} · ${d.o.placa}` : 'Página para el cliente'} onAtras={salir} />;

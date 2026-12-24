@@ -42,9 +42,12 @@ export default function Ordenes() {
   const [error, setError] = useState(false);
   const [refrescando, setRefrescando] = useState(false);
 
-  useEffect(() => {
+  // Si llega otro filtro por la ruta (desde el Inicio o un aviso), se aplica.
+  const [paramVisto, setParamVisto] = useState(param);
+  if (paramVisto !== param) {
+    setParamVisto(param);
     if (esFiltro(param)) setFiltro(param);
-  }, [param]);
+  }
 
   // Espera a que dejes de escribir para buscar.
   useEffect(() => {
