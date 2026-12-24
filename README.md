@@ -134,25 +134,23 @@ TallerFlow/
 ```bash
 npm test
 npx tsc --noEmit
+npx expo lint
 ```
+
+Cuentas de prueba en [docs/CREDENCIALES.md](docs/CREDENCIALES.md). Vista web: `npx expo start --web --port 8102`.
 
 ## 🔒 Seguridad
 
-- Los datos se guardan solo en el dispositivo, en una base SQLite local. No hay servidor, cuentas ni sincronización.
-- La app no pide contraseña: quien tenga el teléfono desbloqueado puede ver los registros.
-- No hay copia de seguridad: si se borra la app o se pierde el teléfono, se pierden los datos.
+- Los datos se guardan solo en el dispositivo, en una base SQLite local por taller. No hay servidor ni sincronización.
+- Cuentas con contraseña (sal y SHA-256 en 1.000 rondas) y límite de intentos en el login; roles Dueño y Mecánico.
+- Respaldo y restauración desde **Cuenta → Respaldo**.
 - Los problemas de seguridad se informan según la [política de seguridad](SECURITY.md).
 
 ## 🚧 Lo que todavía no existe
 
-- Editar y borrar registros.
-- Ficha del vehículo.
-- Fotos de ingreso.
-- Presupuesto con aprobación (requiere servidor).
-- Estado de la orden.
-- Historial.
-- Aviso de próximo servicio.
-- Prueba en un teléfono real: hasta ahora se ejecutó en la versión web.
+- Enlace de aprobación abierto desde el teléfono del cliente (requiere servidor): hoy se aprueba en el teléfono del taller con nombre y firma.
+- Prueba en un teléfono real y APK: hasta ahora se ejecutó en la versión web.
+- Imágenes finales con Codex (las actuales son del generador local).
 
 ### 🗺️ Roadmap
 
@@ -165,7 +163,7 @@ npx tsc --noEmit
 
 ## 🤝 Contribuir
 
-Leé la [guía de contribución](CONTRIBUTING.md) y el [código de conducta](CODE_OF_CONDUCT.md). Seguridad: [SECURITY.md](SECURITY.md). Ayuda: [SUPPORT.md](SUPPORT.md).
+Lee la [guía de contribución](CONTRIBUTING.md) y el [código de conducta](CODE_OF_CONDUCT.md). Seguridad: [SECURITY.md](SECURITY.md). Ayuda: [SUPPORT.md](SUPPORT.md).
 
 ## 📄 Licencia
 
