@@ -150,12 +150,12 @@ export default function DetalleOrden() {
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerClassName="gap-s">
               {d.fotos.slice(0, 8).map((f) => (
                 <Pulsa key={f.id} onPress={() => router.push(`/fotos/${o.id}`)} accessibilityLabel={f.nota ?? 'Foto del ingreso'}>
-                  <Image source={{ uri: f.uri }} className="h-[84px] w-[84px] rounded-campo bg-fondo" />
+                  <Image source={{ uri: f.uri }} className="rounded-campo bg-fondo" style={{ width: 84, height: 84 }} />
                 </Pulsa>
               ))}
             </ScrollView>
           ) : null}
-          <BotonDegradado texto={d.fotos.length ? 'Ver y agregar fotos' : 'Agregar fotos'} icono="camera-outline" variante="contorno" onPress={() => router.push(`/fotos/${o.id}`)} />
+          {lectura && !d.fotos.length ? <Text className="text-[13px] text-gris">Sin fotos del ingreso.</Text> : <BotonDegradado texto={lectura ? 'Ver fotos' : d.fotos.length ? 'Ver y agregar fotos' : 'Agregar fotos'} icono="camera-outline" variante="contorno" onPress={() => router.push(`/fotos/${o.id}`)} />}
         </Hoja>
       </Aparece>
       {d.pagos.length || cobrable ? (

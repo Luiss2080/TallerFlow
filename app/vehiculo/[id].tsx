@@ -86,7 +86,7 @@ export default function FichaVehiculo() {
       <Aparece>
         <Hoja relleno={espacios.xl} curva className="gap-m">
           <View className="flex-row items-center gap-l">
-            <Image source={imagenTipo(v.tipo)} className="h-20 w-20" resizeMode="contain" accessibilityIgnoresInvertColors />
+            <Image source={imagenTipo(v.tipo)} style={{ width: 80, height: 80 }} resizeMode="contain" accessibilityIgnoresInvertColors />
             <View className="flex-1">
               <Text className="font-extra text-[24px] tracking-[1px] text-tinta">{v.placa}</Text>
               <Text className="text-[14px] text-gris">{[nombreTipoVehiculo(v.tipo), v.modelo, v.anio, v.color].filter(Boolean).join(' · ')}</Text>

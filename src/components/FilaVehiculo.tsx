@@ -23,7 +23,7 @@ export function FilaVehiculo({ v, hoy, onMenu }: { v: Vehiculo; hoy: string; onM
       accessibilityLabel={`${v.placa}, ${detalle}${v.abiertas ? ', en el taller' : ''}`}
       className="min-h-[68px] flex-row items-center gap-m py-s"
     >
-      <Image source={imagenTipo(v.tipo)} className="h-12 w-12" resizeMode="contain" accessibilityIgnoresInvertColors />
+      <Image source={imagenTipo(v.tipo)} style={{ width: 48, height: 48 }} resizeMode="contain" accessibilityIgnoresInvertColors />
       <View className="flex-1 gap-[2px]">
         <View className="flex-row items-center gap-s">
           <Text className="shrink font-extra text-[15.5px] tracking-[0.5px] text-tinta" numberOfLines={1}>
