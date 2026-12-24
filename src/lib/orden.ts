@@ -27,6 +27,8 @@ export const MENSAJES = {
   rp04: 'No se salta de recibido a entregado.',
   rp05: 'Una orden entregada es de solo lectura.',
   rp06: 'Reprogramar cancela el aviso anterior.',
+  /** Copia del catálogo en cada renglón de la orden. */
+  catalogo: 'Cambiar un precio del catálogo no altera las órdenes ya guardadas.',
 } as const;
 
 /** RP-01: «abc 123», «ABC-123» y «Abc123» son la misma placa. */

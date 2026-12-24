@@ -17,18 +17,17 @@ describe('formularios', () => {
 });
 
 describe('roles', () => {
-  it('el dueño hace todo; el ayudante cotiza, cobra y da seguimiento', () => {
+  it('el dueño hace todo; el mecánico recibe, diagnostica y avisa pero no cobra ni borra', () => {
     expect(puede('dueno', 'borrar_pago')).toBe(true);
-    expect(puede('dueno', 'catalogo')).toBe(true);
-    expect(puede('ayudante', 'cotizar')).toBe(true);
-    expect(puede('ayudante', 'cobrar')).toBe(true);
-    expect(puede('ayudante', 'seguimiento')).toBe(true);
-    expect(puede('ayudante', 'borrar_pago')).toBe(false);
-    expect(puede('ayudante', 'borrar_cotizacion')).toBe(false);
-    expect(puede('ayudante', 'catalogo')).toBe(false);
-    expect(puede('ayudante', 'ver_reportes')).toBe(false);
-    expect(puede(null, 'cotizar')).toBe(false);
-    expect(NOMBRE_ROL.dueno).toBe('Dueño del negocio');
+    expect(puede('dueno', 'cobrar')).toBe(true);
+    expect(puede('mecanico', 'ordenes')).toBe(true);
+    expect(puede('mecanico', 'estado')).toBe(true);
+    expect(puede('mecanico', 'avisar')).toBe(true);
+    expect(puede('mecanico', 'cobrar')).toBe(false);
+    expect(puede('mecanico', 'borrar_orden')).toBe(false);
+    expect(puede('mecanico', 'ver_reportes')).toBe(false);
+    expect(puede(null, 'ordenes')).toBe(false);
+    expect(NOMBRE_ROL.mecanico).toBe('Mecánico');
   });
 
   it('usuario y contraseña', () => {

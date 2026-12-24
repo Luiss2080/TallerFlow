@@ -39,15 +39,15 @@ function condicion(filtro: FiltroEstado): string {
   }
 }
 
-export type Busqueda = { filtro: FiltroEstado; texto: string; orden: OrdenLista; vehiculoId?: number; limite: number; desde?: number };
+export type Busqueda = { filtro: FiltroEstado; texto: string; orden: OrdenLista; vehiculoId?: number; clienteId?: number; limite: number; desde?: number };
 
 function donde(b: Omit<Busqueda, 'limite' | 'orden'>): { sql: string; args: (string | number | null)[] } {
   const texto = b.texto.trim().toLowerCase();
   const placa = normalizarPlaca(texto);
   const numero = Number(texto.replace(/[^0-9]/g, '')) || -1;
   return {
-    sql: `${condicion(b.filtro)} AND (? = '' OR lower(cliente) LIKE ? OR lower(falla) LIKE ? OR upper(replace(replace(placa, ' ', ''), '-', '')) LIKE ? OR numero = ?) AND (? IS NULL OR vehiculo_id = ?)`,
-    args: [texto, `%${texto}%`, `%${texto}%`, `%${placa}%`, numero, b.vehiculoId ?? null, b.vehiculoId ?? null],
+    sql: `${condicion(b.filtro)} AND (? = '' OR lower(cliente) LIKE ? OR lower(falla) LIKE ? OR upper(replace(replace(placa, ' ', ''), '-', '')) LIKE ? OR numero = ?) AND (? IS NULL OR vehiculo_id = ?) AND (? IS NULL OR cliente_id = ?)`,
+    args: [texto, `%${texto}%`, `%${texto}%`, `%${placa}%`, numero, b.vehiculoId ?? null, b.vehiculoId ?? null, b.clienteId ?? null, b.clienteId ?? null],
   };
 }
 

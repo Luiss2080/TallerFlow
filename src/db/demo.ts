@@ -27,7 +27,6 @@ export async function sembrarDemo(db: SQLiteDatabase, hoy: string = hoyISO()): P
       direccion: 'Av. Roca y Coronado 820, Santa Cruz',
       condiciones: 'Los repuestos cambiados se entregan al cliente.\nGarantía de 3 meses o 5.000 km en la mano de obra.',
       logo: null,
-      vigencia: 7,
     });
 
     const catalogo: number[] = [];
