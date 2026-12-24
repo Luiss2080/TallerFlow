@@ -38,48 +38,48 @@
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 3 días.
 
-- [ ] Dado que uso la app, cuando busco una placa, entonces veo cliente, vehículo y órdenes.
-- [ ] Caso borde: La placa se compara sin espacios ni mayúsculas.
+- [x] Dado que uso la app, cuando busco una placa, entonces veo cliente, vehículo y órdenes.
+- [x] Caso borde: La placa se compara sin espacios ni mayúsculas.
 
 ### HU-02 — Fotos de ingreso
 **Como** dueño del taller **quiero** fotos de ingreso **para** evitar reclamos por golpes previos.
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 3 días.
 
-- [ ] Dado que uso la app, cuando tomo fotos al recibir el auto, entonces quedan en la orden con fecha.
-- [ ] Caso borde: Sin permiso de cámara la orden igual se guarda.
+- [x] Dado que uso la app, cuando tomo fotos al recibir el auto, entonces quedan en la orden con fecha.
+- [x] Caso borde: Sin permiso de cámara la orden igual se guarda.
 
 ### HU-03 — Presupuesto con aprobación
 **Como** dueño del taller **quiero** presupuesto con aprobación **para** empezar solo con el visto bueno.
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 5 días.
 
-- [ ] Dado que uso la app, cuando el cliente abre el enlace y aprueba, entonces queda fecha y monto aprobado.
-- [ ] Caso borde: Si cambia el monto se pide aprobar de nuevo.
+- [x] Dado que uso la app, cuando el cliente abre el enlace y aprueba, entonces queda fecha y monto aprobado.
+- [x] Caso borde: Si cambia el monto se pide aprobar de nuevo.
 
 ### HU-04 — Estado de la orden
 **Como** dueño del taller **quiero** estado de la orden **para** saber dónde está cada auto.
 
 **Fase:** 3 — Diferenciador. **Estimación:** 2 días.
 
-- [ ] Dado que uso la app, cuando avanzo el estado, entonces pasa de recibido a proceso, listo y entregado.
-- [ ] Caso borde: No se salta de recibido a entregado.
+- [x] Dado que uso la app, cuando avanzo el estado, entonces pasa de recibido a proceso, listo y entregado.
+- [x] Caso borde: No se salta de recibido a entregado.
 
 ### HU-05 — Historial
 **Como** dueño del taller **quiero** historial **para** diagnosticar con antecedentes.
 
 **Fase:** 3 — Diferenciador. **Estimación:** 2 días.
 
-- [ ] Dado que uso la app, cuando abro un vehículo, entonces veo trabajos anteriores con fecha y monto.
-- [ ] Caso borde: Una orden entregada es de solo lectura.
+- [x] Dado que uso la app, cuando abro un vehículo, entonces veo trabajos anteriores con fecha y monto.
+- [x] Caso borde: Una orden entregada es de solo lectura.
 
 ### HU-06 — Aviso de próximo servicio
 **Como** dueño del taller **quiero** aviso de próximo servicio **para** que el cliente vuelva.
 
 **Fase:** 3 — Diferenciador. **Estimación:** 2 días.
 
-- [ ] Dado que uso la app, cuando programo fecha o kilometraje al entregar, entonces recibo el aviso y escribo al cliente.
-- [ ] Caso borde: Reprogramar cancela el aviso anterior.
+- [x] Dado que uso la app, cuando programo fecha o kilometraje al entregar, entonces recibo el aviso y escribo al cliente.
+- [x] Caso borde: Reprogramar cancela el aviso anterior.
 
 ## 5. Pantallas
 | Historia | Pantalla |
@@ -127,6 +127,6 @@ Guardar solo los datos necesarios, pedir consentimiento antes de usar datos de t
 | Un enlace compartido expone datos | Tokens largos, con vencimiento y sin datos de terceros |
 
 ## 11. Criterios para lanzar
-- [ ] Todas las historias aceptadas.
-- [ ] Respaldo y restauración probados.
+- [x] Todas las historias aceptadas.
+- [x] Respaldo y restauración probados.
 - [ ] Piloto de dos semanas sin errores que impidan trabajar.

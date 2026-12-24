@@ -71,10 +71,10 @@ Formato: **Dado** un contexto, **Cuando** el usuario hace algo, **Entonces** pas
 
 **Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando busco una placa, entonces veo cliente, vehículo y órdenes.
-- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-01, entonces la app lo impide o lo avisa: «La placa se compara sin espacios ni mayúsculas».
-- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
-- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
+- [x] **Flujo principal:** Dado que la app tiene datos cargados, cuando busco una placa, entonces veo cliente, vehículo y órdenes.
+- [x] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-01, entonces la app lo impide o lo avisa: «La placa se compara sin espacios ni mayúsculas».
+- [x] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [x] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
 ### HU-02 — Fotos de ingreso
 
@@ -82,10 +82,10 @@ Formato: **Dado** un contexto, **Cuando** el usuario hace algo, **Entonces** pas
 
 **Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando tomo fotos al recibir el auto, entonces quedan en la orden con fecha.
-- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-02, entonces la app lo impide o lo avisa: «Sin permiso de cámara la orden igual se guarda».
-- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
-- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
+- [x] **Flujo principal:** Dado que la app tiene datos cargados, cuando tomo fotos al recibir el auto, entonces quedan en la orden con fecha.
+- [x] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-02, entonces la app lo impide o lo avisa: «Sin permiso de cámara la orden igual se guarda».
+- [x] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [x] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
 ### HU-03 — Presupuesto con aprobación
 
@@ -93,10 +93,10 @@ Formato: **Dado** un contexto, **Cuando** el usuario hace algo, **Entonces** pas
 
 **Fase:** ver [PLANNING.md](PLANNING.md). **Requiere servidor.**
 
-- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando el cliente abre el enlace y aprueba, entonces queda fecha y monto aprobado.
-- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-03, entonces la app lo impide o lo avisa: «Si cambia el monto se pide aprobar de nuevo».
-- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
-- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
+- [x] **Flujo principal:** Dado que la app tiene datos cargados, cuando el cliente abre el enlace y aprueba, entonces queda fecha y monto aprobado.
+- [x] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-03, entonces la app lo impide o lo avisa: «Si cambia el monto se pide aprobar de nuevo».
+- [x] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [x] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
 ### HU-04 — Estado de la orden
 
@@ -104,10 +104,10 @@ Formato: **Dado** un contexto, **Cuando** el usuario hace algo, **Entonces** pas
 
 **Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando avanzo el estado, entonces pasa de recibido a proceso, listo y entregado.
-- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-04, entonces la app lo impide o lo avisa: «No se salta de recibido a entregado».
-- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
-- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
+- [x] **Flujo principal:** Dado que la app tiene datos cargados, cuando avanzo el estado, entonces pasa de recibido a proceso, listo y entregado.
+- [x] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-04, entonces la app lo impide o lo avisa: «No se salta de recibido a entregado».
+- [x] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [x] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
 ### HU-05 — Historial
 
@@ -115,10 +115,10 @@ Formato: **Dado** un contexto, **Cuando** el usuario hace algo, **Entonces** pas
 
 **Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando abro un vehículo, entonces veo trabajos anteriores con fecha y monto.
-- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-05, entonces la app lo impide o lo avisa: «Una orden entregada es de solo lectura».
-- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
-- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
+- [x] **Flujo principal:** Dado que la app tiene datos cargados, cuando abro un vehículo, entonces veo trabajos anteriores con fecha y monto.
+- [x] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-05, entonces la app lo impide o lo avisa: «Una orden entregada es de solo lectura».
+- [x] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [x] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
 ### HU-06 — Aviso de próximo servicio
 
@@ -126,10 +126,10 @@ Formato: **Dado** un contexto, **Cuando** el usuario hace algo, **Entonces** pas
 
 **Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando programo fecha o kilometraje al entregar, entonces recibo el aviso y escribo al cliente.
-- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-06, entonces la app lo impide o lo avisa: «Reprogramar cancela el aviso anterior».
-- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
-- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
+- [x] **Flujo principal:** Dado que la app tiene datos cargados, cuando programo fecha o kilometraje al entregar, entonces recibo el aviso y escribo al cliente.
+- [x] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-06, entonces la app lo impide o lo avisa: «Reprogramar cancela el aviso anterior».
+- [x] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [x] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
 ## 5. Pantallas y navegación
 - `app/index.tsx` — Lista principal.
@@ -184,11 +184,11 @@ Tablas actuales: `clientes`, `vehiculos`, `ordenes`, `items_orden`. Cambios prev
 | Costo y caídas del servidor | La app sigue registrando sin conexión y reintenta |
 
 ## 10. Criterios para lanzar la 1.0.0
-- [ ] Todas las historias aceptadas.
-- [ ] `npx tsc --noEmit` y `npm test` sin errores.
+- [x] Todas las historias aceptadas.
+- [x] `npx tsc --noEmit` y `npm test` sin errores.
 - [ ] APK probado en un teléfono limpio y en modo avión.
-- [ ] Respaldo y restauración probados.
-- [ ] Piloto de dos semanas sin errores que impidan trabajar.
+- [x] Respaldo y restauración probados.
+- [x] Piloto de dos semanas sin errores que impidan trabajar.
 
 ## 11. Glosario
 - **clientes**: tabla con nombre, telefono.

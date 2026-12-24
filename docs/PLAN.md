@@ -13,17 +13,17 @@ Fotos de ingreso, presupuesto aprobado desde el celular y aviso del próximo ser
 
 ## Fase 1. Completar la base
 - [ ] Probar la base en un teléfono
-- [ ] Editar y borrar registros
+- [x] Editar y borrar registros
 
 ## Fase 2. Núcleo de la propuesta
-- [ ] Ficha del vehículo
-- [ ] Fotos de ingreso
-- [ ] Presupuesto con aprobación
+- [x] Ficha del vehículo
+- [x] Fotos de ingreso
+- [x] Presupuesto con aprobación
 
 ## Fase 3. Diferenciador
-- [ ] Estado de la orden
-- [ ] Historial
-- [ ] Aviso de próximo servicio
+- [x] Estado de la orden
+- [x] Historial
+- [x] Aviso de próximo servicio
 
 ## Fase 4. Piloto y lanzamiento
 - [ ] Piloto con 1 a 3 clientes

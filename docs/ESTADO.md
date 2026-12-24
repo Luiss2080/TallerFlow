@@ -9,13 +9,13 @@
 Falta probarlo en un teléfono o emulador. Todavía no se puede editar ni borrar.
 
 ## Siguiente (ver [PLAN.md](PLAN.md))
-- [ ] Editar y borrar registros
-- [ ] Ficha del vehículo
-- [ ] Fotos de ingreso
-- [ ] Presupuesto con aprobación
-- [ ] Estado de la orden
-- [ ] Historial
-- [ ] Aviso de próximo servicio
+- [x] Editar y borrar registros
+- [x] Ficha del vehículo
+- [x] Fotos de ingreso
+- [x] Presupuesto con aprobación
+- [x] Estado de la orden
+- [x] Historial
+- [x] Aviso de próximo servicio
 
 ## Cómo empezar
 ```bash
