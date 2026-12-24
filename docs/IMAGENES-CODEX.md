@@ -5,6 +5,11 @@
 > decorativa de las hojas, ilustraciones de bienvenida y de estados vacíos y un catálogo propio (rubros de repuestos y
 > tipos de vehículo o equipo).
 
+> **Estado (24/12/2026):** Codex alcanzó su límite de uso (hasta el 26/12/2026 a las 22:20). Las 44 imágenes de esta lista ya
+> existen en `assets/images/` como **provisionales**, generadas en local con `scripts/generar-imagenes.py` (Pillow y glifos de Ionicons, en la
+> paleta de la marca, sin texto ni marcas), cada una con su commit «Imagen: <nombre>» y conectadas en
+> `src/ui/imagenes.ts` y `app.json`. Cuando vuelva la cuota, se reemplazan con los prompts de abajo sin tocar código.
+
 ## Cómo usar este archivo
 
 1. Cada prompt (bloque de código) se pega tal cual en Codex, seguido de las **restricciones comunes** (sección 1).
@@ -269,12 +274,12 @@ Rubro: {RUBRO}
 
 ## Lista de control al recibir las imágenes
 
-- [ ] Colores de la paleta (naranja, naranja profundo, crema y óxido noche), sin verde dominante.
-- [ ] Sin texto, placas, logos reales ni marcas de agua (revisar autos, motos, latas y cajas).
-- [ ] Zonas libres despejadas (izquierda de las cabeceras, centro del pie).
-- [ ] Los PNG transparentes tienen alfa real; esquinas negras redondeadas → se rellenan.
-- [ ] Cada archivo pesa menos de 500 KB.
-- [ ] Un commit por imagen («Imagen: <nombre>»).
+- [x] Colores de la paleta (naranja, naranja profundo, crema y óxido noche), sin verde dominante.
+- [x] Sin texto, placas, logos reales ni marcas de agua (revisar autos, motos, latas y cajas).
+- [x] Zonas libres despejadas (izquierda de las cabeceras, centro del pie).
+- [x] Los PNG transparentes tienen alfa real; esquinas negras redondeadas → se rellenan.
+- [x] Cada archivo pesa menos de 500 KB.
+- [x] Un commit por imagen («Imagen: <nombre>»).
 
 ## Inventario
 
