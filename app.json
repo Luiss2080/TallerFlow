@@ -2,23 +2,59 @@
   "expo": {
     "name": "TallerFlow",
     "slug": "tallerflow",
+    "description": "Órdenes de trabajo para talleres: recepción por placa, fotos del ingreso, diagnóstico, repuestos y mano de obra, presupuesto con aprobación, estados, aviso por WhatsApp, cobro con comprobante PDF y próximo servicio, sin conexión.",
     "scheme": "tallerflow",
     "version": "0.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
+    "icon": "./assets/images/marca/icon.png",
     "ios": {
-      "supportsTablet": false,
+      "supportsTablet": true,
       "bundleIdentifier": "com.luiss2080.tallerflow"
     },
     "android": {
-      "package": "com.luiss2080.tallerflow"
+      "package": "com.luiss2080.tallerflow",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/marca/adaptive-icon.png",
+        "backgroundColor": "#C2410C"
+      }
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/marca/splash.png",
+          "resizeMode": "cover",
+          "backgroundColor": "#F97316"
+        }
+      ],
+      "expo-font",
+      "expo-sqlite",
+      [
+        "expo-notifications",
+        {
+          "color": "#C2410C"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "TallerFlow usa la cámara para fotografiar el vehículo al recibirlo.",
+          "photosPermission": "TallerFlow usa tus fotos para adjuntarlas a la orden de trabajo."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/images/marca/favicon.png",
+      "name": "TallerFlow",
+      "themeColor": "#C2410C",
+      "backgroundColor": "#F8FAFC"
     }
   }
 }
