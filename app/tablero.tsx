@@ -13,6 +13,7 @@ import { cambiarEstado, estadoPresupuestoDe, type Orden } from '../src/db/ordene
 import { hoyISO } from '../src/lib/format';
 import { ESTADOS, numeroOrden, puedeCambiarEstado, siguientePaso, textoEstado } from '../src/lib/orden';
 import { useDiseno } from '../src/ui/diseno';
+import { imagenes } from '../src/ui/imagenes';
 import { usePaleta } from '../src/ui/paleta';
 
 type Columna = 'recibido' | 'proceso' | 'listo' | 'entregado';
@@ -107,7 +108,7 @@ export default function Tablero() {
       {!datos ? (
         <Cargando filas={5} />
       ) : total === 0 ? (
-        <Aviso titulo="No hay vehículos en el taller" mensaje="Cuando recibas uno aparece aquí, en la columna Recibido." icono="grid-outline" accion="Recibir vehículo" iconoAccion="add-circle" onAccion={() => router.push('/orden')} />
+        <Aviso titulo="No hay vehículos en el taller" mensaje="Cuando recibas uno aparece aquí, en la columna Recibido." imagen={imagenes.vacios.ordenes} accion="Recibir vehículo" iconoAccion="add-circle" onAccion={() => router.push('/orden')} />
       ) : esTablet ? (
         <View className="flex-row flex-wrap items-start gap-m">{COLUMNAS.map(columna)}</View>
       ) : (
