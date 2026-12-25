@@ -101,5 +101,8 @@ desarrollo) ni desbordes horizontales.
 - **Corregido (medio):** con el taller vacío, Órdenes decía «No hay coincidencias» por el filtro inicial «En el taller»;
   ahora muestra «Todavía no hay órdenes» con el botón Recibir vehículo.
 - **Corregido (medio):** el estado vacío del Tablero usaba un ícono suelto; ahora lleva la ilustración como las demás listas.
+- **Corregido (medio):** la fecha impresa en el PDF de la orden y en el comprobante salía en UTC (`toISOString`): después
+  de las 20:00 en Bolivia mostraba el día siguiente. Ahora usa `hoyISO()` (día local). `aISO` de `fechas.ts` queda igual
+  porque trabaja sobre fechas armadas con `Date.UTC`.
 - **Resultado:** `tsc --noEmit` sin errores y `npm test` 68 de 68 (tres suites que no arrancaron por un error de lectura del
   disco se repitieron solas y pasaron).
