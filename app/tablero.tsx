@@ -66,7 +66,7 @@ export default function Tablero() {
     const e = ESTADOS.find((x) => x.valor === c)!;
     const filas = datos?.[c] ?? [];
     return (
-      <Aparece key={c} indice={i} className={esTablet ? 'flex-1' : ''} style={anchoColumna ? { width: anchoColumna } : undefined}>
+      <Aparece key={c} indice={i} style={anchoColumna ? { width: anchoColumna } : { flex: 1, minWidth: 0 }}>
         <Hoja relleno={12} className="gap-s">
           <View className="flex-row items-center gap-s px-xs pt-xs">
             <Ionicons name={e.icono as keyof typeof Ionicons.glyphMap} size={18} color={pal.acento} />
