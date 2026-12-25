@@ -7,6 +7,7 @@ import { estadoPresupuestoDe, listarItems, listarPagos, totalDe, type Orden, typ
 import { compartirPdf, imagenParaPdf } from '../lib/archivos';
 import { htmlComprobante, htmlOrden } from '../lib/documentos';
 import { firmaADataUri } from '../lib/firma';
+import { hoyISO } from '../lib/format';
 import { mostrarTelefono } from '../lib/mensajes';
 import { numeroOrden, numeroRecibo } from '../lib/orden';
 import { imagenes } from '../ui/imagenes';
@@ -46,7 +47,7 @@ export function usePdf() {
             aprobado: o.p_aprobado && o.p_aprobado_por ? { por: o.p_aprobado_por, en: o.p_aprobado.slice(0, 10), firma: firmaADataUri(o.p_firma), monto: o.p_monto ?? totalDe(o) } : null,
             fotos: fotos.slice(0, 9),
           },
-          new Date().toISOString().slice(0, 10),
+          hoyISO(),
           n.marca,
         );
         await compartirPdf(html, `Orden ${numeroOrden(o.numero)}`);
