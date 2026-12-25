@@ -85,3 +85,21 @@ taller (aprobación en persona con nombre y firma) o el cliente responde por Wha
 - APK, piloto con 1 a 3 talleres y release v1.0.0.
 - Servidor del enlace de aprobación (nota 1).
 - Imágenes finales con Codex (sin cuota hasta el 26/12/2026; prompts listos).
+
+## Revisión final BRIEF7
+
+Recorrido en la web (puerto 8102) con Hugo (dueño), Mario (mecánico) y Sonia (taller vacío), en celular 412×915 y tablet
+820×1180, claro y oscuro, contra las capturas de CrucePass. Sin errores de consola (solo los avisos de recarga del modo
+desarrollo) ni desbordes horizontales.
+
+- **Visto bien:** login con cabecera ilustrada, tarjeta, acceso rápido y redes reales; Inicio con saludo, hoja del taller,
+  accesos con íconos y listas; las 24 pantallas del menú y de Cuenta abren con su contenido; modo oscuro legible; la marca
+  naranja sin colores ajenos; el mecánico no entra a catálogo ni estadísticas.
+- **Acciones reales probadas:** alta de cliente (aparece en la lista) y respaldo descargado (`tallerflow-respaldo-AAAA-MM-DD.json`).
+- **Corregido (alto):** en tablet el Tablero mostraba las cuatro columnas tan angostas que las órdenes se encimaban; ahora
+  van de a dos y se leen completas.
+- **Corregido (medio):** con el taller vacío, Órdenes decía «No hay coincidencias» por el filtro inicial «En el taller»;
+  ahora muestra «Todavía no hay órdenes» con el botón Recibir vehículo.
+- **Corregido (medio):** el estado vacío del Tablero usaba un ícono suelto; ahora lleva la ilustración como las demás listas.
+- **Resultado:** `tsc --noEmit` sin errores y `npm test` 68 de 68 (tres suites que no arrancaron por un error de lectura del
+  disco se repitieron solas y pasaron).
