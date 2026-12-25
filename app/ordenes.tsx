@@ -143,7 +143,8 @@ export default function Ordenes() {
   );
 
   const restan = (cuenta?.cantidad ?? 0) - (lista?.length ?? 0);
-  const filtrado = !!buscado || filtro !== 'todas';
+  // Con el taller vacío (ninguna orden en total) se muestra el primer uso aunque el filtro no sea «Todas».
+  const filtrado = !!buscado || (filtro !== 'todas' && (contadores?.todas ?? 0) > 0);
 
   return (
     <Pantalla
