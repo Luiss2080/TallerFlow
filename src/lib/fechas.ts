@@ -65,6 +65,7 @@ export function inicialDia(iso: string): string {
 }
 
 export function saludo(hora: number = new Date().getHours()): string {
+  if (hora < 5) return 'Buenas noches';
   if (hora < 12) return 'Buenos días';
   if (hora < 19) return 'Buenas tardes';
   return 'Buenas noches';
