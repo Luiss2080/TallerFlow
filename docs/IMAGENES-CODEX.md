@@ -5,10 +5,8 @@
 > decorativa de las hojas, ilustraciones de bienvenida y de estados vacíos y un catálogo propio (rubros de repuestos y
 > tipos de vehículo o equipo).
 
-> **Estado (24/12/2026):** Codex alcanzó su límite de uso (hasta el 26/12/2026 a las 22:20). Las 44 imágenes de esta lista ya
-> existen en `assets/images/` como **provisionales**, generadas en local con `scripts/generar-imagenes.py` (Pillow y glifos de Ionicons, en la
-> paleta de la marca, sin texto ni marcas), cada una con su commit «Imagen: <nombre>» y conectadas en
-> `src/ui/imagenes.ts` y `app.json`. Cuando vuelva la cuota, se reemplazan con los prompts de abajo sin tocar código.
+> **Estado (25/12/2026):** las 44 imágenes son **dibujadas, no de Codex** (ver «Inventario» al final). Reemplazan a las
+> provisionales hechas con Pillow; el código no cambió.
 
 ## Cómo usar este archivo
 
@@ -283,4 +281,20 @@ Rubro: {RUBRO}
 
 ## Inventario
 
-Se completa al recibir cada imagen (ver la sección final de `docs/AUDITORIA.md`).
+Codex respondió, pero sin su herramienta de imágenes, así que con autorización del usuario las 44 imágenes se
+dibujaron como ilustraciones vectoriales SVG (planas, con degradados suaves, sombras y volumen, en la paleta naranja y
+grafito de la sección 3, sin texto ni marcas) y se convirtieron a PNG con resvg, con la medida final de cada sección y
+transparencia real donde corresponde. Un commit por imagen («Imagen: <nombre>»).
+
+| Grupo | Origen | Contenido |
+|---|---|---|
+| `marca/` (icon, adaptive-icon, splash, favicon, pdf-marca) | Dibujada | Tablilla naranja con check, llave inglesa y engranaje grafito; arco óxido noche |
+| `cabeceras/` | Dibujada | Taller con tablero de llaves, auto en el elevador, moto, carro de herramientas y tablilla; ola óxido noche en el pie |
+| `decor/card-curve` | Dibujada | Ola naranja |
+| `ilustraciones/` (6) | Dibujada | Portón del taller, aprobación, aviso al cliente, respaldo, PDF y fotos de ingreso |
+| `bienvenida/` (3) | Dibujada | Recibe, repara y entrega |
+| `vacios/` (14) | Dibujada | Una escena propia por estado vacío |
+| `categorias/` (8) y `tipos/` (4) | Dibujada | Rubros y vehículos sobre disco crema |
+
+Cuando Codex vuelva a tener su herramienta de imágenes, se pueden regenerar con los prompts de arriba en las mismas
+rutas (sin tocar código).
