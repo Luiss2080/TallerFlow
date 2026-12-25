@@ -66,7 +66,7 @@ export default function Tablero() {
     const e = ESTADOS.find((x) => x.valor === c)!;
     const filas = datos?.[c] ?? [];
     return (
-      <Aparece key={c} indice={i} style={anchoColumna ? { width: anchoColumna } : { flex: 1, minWidth: 0 }}>
+      <Aparece key={c} indice={i} style={anchoColumna ? { width: anchoColumna } : { flexBasis: '45%', flexGrow: 1 }}>
         <Hoja relleno={12} className="gap-s">
           <View className="flex-row items-center gap-s px-xs pt-xs">
             <Ionicons name={e.icono as keyof typeof Ionicons.glyphMap} size={18} color={pal.acento} />
@@ -109,7 +109,7 @@ export default function Tablero() {
       ) : total === 0 ? (
         <Aviso titulo="No hay vehículos en el taller" mensaje="Cuando recibas uno aparece aquí, en la columna Recibido." icono="grid-outline" accion="Recibir vehículo" iconoAccion="add-circle" onAccion={() => router.push('/orden')} />
       ) : esTablet ? (
-        <View className="flex-row items-start gap-m">{COLUMNAS.map(columna)}</View>
+        <View className="flex-row flex-wrap items-start gap-m">{COLUMNAS.map(columna)}</View>
       ) : (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} className="-mx-l" contentContainerClassName="items-start gap-m px-l">
           {COLUMNAS.map(columna)}
