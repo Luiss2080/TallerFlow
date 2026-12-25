@@ -65,7 +65,7 @@ export function usePdf() {
         const antes = pagos.filter((p) => p.numero < pago.numero).reduce((s, p) => s + p.monto, 0);
         const html = htmlComprobante(
           { negocio: n.datos, recibo: pago.numero, orden: o.numero, cliente: o.cliente, placa: o.placa, falla: o.falla, fecha: pago.fecha, hora: pago.hora, monto: pago.monto, medio: pago.medio, nota: pago.nota, total: totalDe(o), pagadoAntes: antes },
-          new Date().toISOString().slice(0, 10),
+          hoyISO(),
           n.marca,
         );
         await compartirPdf(html, `Comprobante ${numeroRecibo(pago.numero)}`);
