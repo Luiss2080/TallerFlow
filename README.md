@@ -20,66 +20,64 @@
   </p>
 </div>
 
-**TallerFlow** es una app móvil para Android e iOS que funciona sin conexión: los datos quedan en el teléfono.
-
-**Para:** Talleres de autos y motos · **Estado:** en desarrollo (base programada y ejecutada en versión web, sin probar en teléfono)
+**TallerFlow** es una app móvil (Android e iOS, con vista web para pruebas) para talleres de autos y motos, hecha con Expo y React Native. Funciona **sin conexión**: los datos quedan en una base SQLite del teléfono, una por taller. Incluye órdenes de trabajo con cliente y vehículo, fotos de ingreso, presupuesto con repuestos y mano de obra que el cliente aprueba con nombre y firma, tablero por estado, aviso por WhatsApp, cobros con comprobante en PDF, próximos servicios, catálogo de precios, historial, estadísticas, equipo con roles (Dueño y Mecánico) y respaldo. **No** hay servidor ni sincronización, y todavía no se probó en un teléfono real (ver [limitaciones](#-lo-que-todavía-no-existe)).
 
 ## 🎬 Vista rápida
 
-<table>
-  <tr>
-    <td align="center" valign="top" width="33%"><a href="docs/screenshots/inicio.png"><img src="docs/screenshots/inicio.png" width="100%" alt="Lista de registros de TallerFlow" /></a><br /><sub>Inicio</sub></td>
-    <td align="center" valign="top" width="33%"><a href="docs/screenshots/nuevo.png"><img src="docs/screenshots/nuevo.png" width="100%" alt="Formulario para registrar orden" /></a><br /><sub>Formulario</sub></td>
-    <td align="center" valign="top" width="33%"><a href="docs/screenshots/detalle.png"><img src="docs/screenshots/detalle.png" width="100%" alt="Detalle de un registro de TallerFlow" /></a><br /><sub>Detalle</sub></td>
-  </tr>
-</table>
+<p align="center">
+  <img src="docs/screenshots/inicio.png" width="85%" alt="Inicio de TallerFlow con el saldo por cobrar de Bs 5.204,60, cifras de órdenes en proceso, listas y por aprobar, accesos rápidos y las órdenes en el taller" />
+</p>
 
-Capturas de la app ejecutada en su versión web, a tamaño de teléfono y con datos de ejemplo. En Android o iOS puede verse con pequeñas diferencias.
+<sub>Capturas reales de la app ejecutada en su vista web (`npx expo start --web`, Chromium headless, 1440×900 y, las móviles, 390×844 a doble resolución) con los datos de demostración del taller «Arteaga», que solo existen en desarrollo.</sub>
+
+| Tablero por estado | Próximos servicios |
+|---|---|
+| <img src="docs/screenshots/tablero.png" alt="Tablero con las órdenes agrupadas en Recibido, En proceso, Listo para entregar y Entregados, con placa, cliente y monto en Bs" /> | <img src="docs/screenshots/proximos.png" alt="Próximos servicios con pestañas Todos, Vencidos, Esta semana, Programados y Contactados, y recordatorios por fecha o kilometraje" /> |
+| **Estadísticas del taller** | **Recibir vehículo** |
+| <img src="docs/screenshots/estadisticas.png" alt="Estadísticas con facturado y cobrado en Bs, órdenes recibidas, días promedio hasta entregar y gráfica por mes" /> | <img src="docs/screenshots/nuevo.png" alt="Formulario para recibir un vehículo, con falla, kilometraje, combustible, observaciones y presupuesto de repuestos y mano de obra" /> |
+| **Catálogo de precios** | |
+| <img src="docs/screenshots/catalogo.png" alt="Catálogo de 28 repuestos y servicios con filtros por tipo y categoría y precios en Bs" /> | |
+
+**Versión móvil (390×844)**
+
+| Inicio | Detalle de una orden | Inicio de sesión |
+|---|---|---|
+| <img src="docs/screenshots/movil-inicio.png" width="260" alt="Inicio en celular con el saldo por cobrar, cifras del taller y accesos rápidos" /> | <img src="docs/screenshots/movil-orden.png" width="260" alt="Orden OT-0008 de una vagoneta lista para entregar, con total Bs 210,00, saldo y botones para entregar, cobrar y avisar" /> | <img src="docs/screenshots/movil-login.png" width="260" alt="Inicio de sesión en celular con usuario, contraseña y acceso rápido de prueba por rol" /> |
 
 Flujo principal:
 
 ```text
-Inicio (lista) → Registrar → Detalle → agregar datos y ver el resumen
+Recibir (placa, falla, km, fotos) → presupuesto (repuestos y mano de obra) → aprobación con nombre y firma
+   → Tablero: Recibido → Proceso → Listo → Entregado → aviso por WhatsApp
+   → cobro con comprobante en PDF → próximo servicio (fecha o kilometraje)
 ```
 
 ## ✨ Características
 
 | Característica | Detalle |
 |---|---|
-| Lista y alta, pantalla de detalle y formularios | Órdenes con trabajos, repuestos y total |
-| Base de datos local SQLite y validaciones con pruebas | Programado |
+| Recepción | Búsqueda por placa o alta de cliente y vehículo, falla, kilometraje, combustible, observaciones y fotos de ingreso. |
+| Presupuesto | Repuestos y mano de obra (del catálogo o a mano), descuento en % y total en Bs; aprobación con nombre y firma. |
+| Tablero y estados | Recibido, Proceso, Listo y Entregado; aviso al cliente por WhatsApp. |
+| Cobros | Pagos con saldo por cobrar y comprobante en PDF para compartir. |
+| Próximos servicios | Recordatorios por fecha o kilometraje, con estados Vencido, Esta semana y Programado. |
+| Clientes y vehículos | Fichas con favoritos, saldo por cobrar y órdenes asociadas. |
+| Catálogo | Repuestos y servicios con categorías y precios en Bs (28 en la demo). |
+| Estadísticas e historial | Facturado y cobrado por mes, órdenes por estado y mejores clientes. |
+| Cuentas y equipo | Roles Dueño y Mecánico, varios talleres en el mismo teléfono, datos del taller y respaldo/restauración. |
 
 ### 📝 Cómo se usa
 
-1. En **Inicio**, toca **Registrar orden** y completa el formulario.
-2. Toca un registro de la lista para volver a abrirlo; al guardar uno nuevo se abre solo.
-3. En el detalle se ve **total de la orden** y se agregan: trabajos y repuestos.
-
-### Datos que registra
-
-**Orden**
-
-| Campo | Tipo | Obligatorio |
-|---|---|---|
-| Cliente | Texto | Sí |
-| Teléfono | Texto | No |
-| Placa | Texto | Sí |
-| Modelo | Texto | No |
-| Diagnóstico | Texto | No |
-
-**Trabajos y repuestos**
-
-| Campo | Tipo | Obligatorio |
-|---|---|---|
-| Descripción | Texto | Sí |
-| Cantidad | Número mayor que cero | Sí |
-| Precio unitario (Bs) | Número mayor que cero | Sí |
+1. Inicia sesión (o **Crear taller**) y, en **Inicio**, toca **Recibir** para abrir una orden.
+2. Agrega el presupuesto y pide al cliente su aprobación con nombre y firma.
+3. Avanza la orden en el **Tablero** (mantén presionada una orden), avisa por WhatsApp y cobra.
+4. Programa el próximo servicio y consúltalo en **Próximos**.
 
 ### Reglas que aplica la app
 
-- El total de la orden es la suma de cantidad × precio de cada trabajo o repuesto.
-- Cada orden nueva queda como «recibido»; la app todavía no permite cambiar ese estado.
-- Los datos se guardan solo en el dispositivo: no hay cuentas, servidor ni copia de seguridad.
+- El total de la orden es la suma de cantidad × precio de cada trabajo o repuesto, menos el descuento.
+- Cada orden nueva queda como «Recibido» y se avanza desde el tablero.
+- Los datos se guardan solo en el dispositivo: no hay servidor ni copia automática (el respaldo es manual).
 
 ## 🏗️ Arquitectura
 
@@ -132,12 +130,14 @@ TallerFlow/
 ## 🧪 Pruebas
 
 ```bash
-npm test
-npx tsc --noEmit
-npx expo lint
+npm test          # Jest
+npm run typecheck # tsc --noEmit
+npm run lint      # expo lint
 ```
 
-Cuentas de prueba en [docs/CREDENCIALES.md](docs/CREDENCIALES.md). Vista web: `npx expo start --web --port 8102`.
+Verificado el 02/01/2027: `npm test` → **68 pruebas en 18 suites, todas pasan**; `tsc --noEmit` y `expo lint` terminan sin errores. El CI de GitHub Actions corre `tsc` y las pruebas en cada cambio. No hay pruebas de interfaz.
+
+Cuentas de prueba en [docs/CREDENCIALES.md](docs/CREDENCIALES.md). Vista web: `npm run web` (puerto 8102).
 
 ## 🔒 Seguridad
 
@@ -151,6 +151,8 @@ Cuentas de prueba en [docs/CREDENCIALES.md](docs/CREDENCIALES.md). Vista web: `n
 - Enlace de aprobación abierto desde el teléfono del cliente (requiere servidor): hoy se aprueba en el teléfono del taller con nombre y firma.
 - Prueba en un teléfono real y APK: hasta ahora se ejecutó en la versión web.
 - Imágenes finales con Codex (las actuales son del generador local).
+- Sincronización, cuentas en la nube y copia de seguridad automática.
+- Defectos visibles en la vista web ancha: placas y nombres cortados con «…» en las tarjetas de Vehículos y Clientes, y en el inicio de sesión el lema roza la ilustración.
 
 ### 🗺️ Roadmap
 
